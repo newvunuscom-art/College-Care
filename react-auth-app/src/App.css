@@ -1,0 +1,44 @@
+
+:root {
+  /* Brand */
+  --primary: #6D28D9;
+  --primary-hover: #5B21B6;
+  --primary-dark: #4C1D95;
+  --primary-light: #EDE9FE;
+
+  /* Background */
+  --background: #FAF9FF;
+  --surface: #FFFFFF;
+  --surface-secondary: #F5F3FF;
+
+  /* Text */
+  --text-primary: #1F2937;
+  --text-secondary: #64748B;
+
+  /* Border */
+  --border: #E5E7EB;
+
+  /* Status */
+  --status-pending: #F59E0B;
+  --status-assigned: #8B5CF6;
+  --status-progress: #3B82F6;
+  --status-resolved: #10B981;
+  --status-closed: #64748B;
+  --status-rejected: #EF4444;
+  --status-hold: #F97316;
+  --status-reopened: #EC4899;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
