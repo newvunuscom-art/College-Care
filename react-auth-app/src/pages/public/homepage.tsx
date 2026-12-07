@@ -1,5 +1,5 @@
 export default function Homepage() {
     return(
-        <div className="">hiiii</div>
+        <div className="font-bold">College Care</div>
     )
 }

@@ -3,7 +3,7 @@ import './App.css'
 import { Routes , Route } from 'react-router-dom'
 import Register from './pages/auth/register'
 import Login from './pages/auth/login'
-import Homepage from '/public/homepage' 
+import Homepage from './pages/public/homepage'
 
 function App() {
 
@@ -11,9 +11,9 @@ function App() {
     <>
     
       <Routes>
+        <Route path='/' element={<Homepage/>}></Route>
         <Route path='/auth/register' element={<Register/>}></Route>
         <Route path='/auth/login' element={<Login/>}></Route>
-        <Route path='/public/homepage' element={<Homepage/>}></Route>
       </Routes>
     </>
   )
