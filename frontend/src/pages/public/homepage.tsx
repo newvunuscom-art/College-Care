@@ -72,11 +72,9 @@ export default function Homepage() {
             </div>
         </div>
 
-        <div className="container mx-auto px-4 md:p-2">
-            <div className="bg-[#dfd8fc] rounded-sm">
-                <div className=""></div>
-            </div>
-        </div>
+        
+
+        
 
 
         </>
