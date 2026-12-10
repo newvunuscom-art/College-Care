@@ -15,31 +15,36 @@ export default function Register() {
     return (
         <>
             <form onSubmit={submit} className="space-y-6 mt-4 max-w-md mx-auto border border-gray-300 rounded-2xl p-3 ">
-                <h1 className="font-bold text-2xl text-center">Register</h1>
+                <h1 className="font-bold text-2xl text-center text-[#6D28D9]">สมัครสมาชิก</h1>
                 <div className="grid gap-2">
 
-                <label htmlFor="username">Username:</label>
-                <input type="text" name="username" id="username" value={username} onChange={(e) => setUsername(e.target.value)}
+                <label htmlFor="firstname">ชื่อ:</label>
+                <input type="text" name="firstname" id="firstname" value={username} onChange={(e) => setUsername(e.target.value)}
                 className="mt-1 block w-full rounded-md border border-gray-300 px-2 p-2"
-                placeholder="Enter Username"/>
+                placeholder=" ชื่อ"/>
+
+                <label htmlFor="lastname">นามสกุล:</label>
+                <input type="text" name="lastname" id="lastname" value={username} onChange={(e) => setUsername(e.target.value)}
+                className="mt-1 block w-full rounded-md border border-gray-300 px-2 p-2"
+                placeholder="นามสกุล"/>
                 
-                <label htmlFor="email">Email:</label>
+                <label htmlFor="email">อีเมล:</label>
                 <input type="email" name="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)}
                 className="mt-1 block w-full rounded-md border border-gray-300 px-2 p-2"
                 placeholder="Enter Email"/>
 
-                <label htmlFor="password">Password:</label>
+                <label htmlFor="password">รหัสผ่าน:</label>
                 <input type="password" name="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)}
                 className="mt-1 block w-full rounded-md border border-gray-300 px-2 p-2"
                 placeholder="Enter Password"/>
 
-                <label htmlFor="confirmpassword">Confirm password:</label>
+                <label htmlFor="confirmpassword">ยืนยันรหัสผ่าน:</label>
                 <input type="password" name="confirmpassword" id="confirmpassword" value={confirmpassword} onChange={(e) => setConfirmpassword(e.target.value)}
                 className="mt-1 block w-full rounded-md border border-gray-300 px-2 p-2 mb-2"
                 placeholder="Enter Confirm password"/>
 
-                <button type="submit" className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-2xl">
-                    register
+                <button type="submit" className="bg-[#6D28D9] hover:bg-[#a185ce] text-white font-bold py-2 px-4 rounded-2xl">
+                    สมัครสมาชิก
                 </button>
                 <div className="relative flex py-5 items-center">
                 <div className="flex-grow border-t border-gray-300"></div>
@@ -47,7 +52,7 @@ export default function Register() {
                 <div className="flex-grow border-t border-gray-300"></div>
 
                 </div>
-                <p>Have account? <Link to="/auth/login" className="underline text-blue-600">Login</Link></p>
+                <p>มีบัญชีผู้ใช้แล้ว? <Link to="/auth/login" className="underline text-blue-600">ลงชื่อเข้าใช้</Link></p>
                 </div>
             </form>
         </>
