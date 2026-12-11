@@ -1,5 +1,11 @@
 import { useState } from "react"
 import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+
+import { useNavigate } from 'react-router-dom';
+import liff from '@line/liff';
+import { FaLine } from "react-icons/fa";
+import { FaGoogle } from "react-icons/fa";
 
 export default function Register() {
     const [username, setUsername] = useState('')
@@ -10,6 +16,20 @@ export default function Register() {
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
        console.log(username);
+    }
+
+    const navigate = useNavigate()
+    useEffect(()=>{
+        liff.init({liffId:'2013127574-bhOWanTg'})
+    },[])
+
+    const handleLoginLiff = ()=> {
+        try {
+            liff.login()
+
+        }catch(err){
+            console.log(err)
+        }
     }
 
     return (
@@ -52,7 +72,26 @@ export default function Register() {
                 <div className="flex-grow border-t border-gray-300"></div>
 
                 </div>
-                <p>มีบัญชีผู้ใช้แล้ว? <Link to="/auth/login" className="underline text-blue-600">ลงชื่อเข้าใช้</Link></p>
+
+                <div className='flex flex-row md:flex-col justify-center gap-2'>
+                                    <button type='button' onClick={handleLoginLiff}
+                                    className=" hover:bg-[#cec8c8] border border-black-300  text- py-2 px-8 rounded-2xl  md:flex gap-30 "
+                                    >
+                                    <FaGoogle size={30} className='text-blue-400'/>
+                                    <span className='hidden md:flex'><span className='text-blue-400'>G</span><span className='text-red-500'>o</span><span className='text-orange-300'>o</span><span className='text-blue-500'>g</span><span className='text-green-500'>l</span><span className='text-red-500'>e</span></span>
+                                    </button>
+                                    
+                                    
+                
+                                    <button type='button' onClick={handleLoginLiff}
+                                    className="bg-green-400 hover:bg-green-600 text-white py-2 px-8 rounded-2xl md:flex gap-32"
+                                    >
+                                    <FaLine size={30}/>
+                                    <span className='hidden md:flex'>LINE</span>
+                                    </button>
+                
+                                </div>
+                <p className="text-center">มีบัญชีผู้ใช้แล้ว? <Link to="/auth/login" className="underline text-blue-600">ลงชื่อเข้าใช้</Link></p>
                 </div>
             </form>
         </>
