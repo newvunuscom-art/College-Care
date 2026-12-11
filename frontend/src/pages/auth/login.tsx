@@ -1,5 +1,35 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+// import { GoogleLogin , googleLogout  } from "@react-oauth/google"
+// import { jwtDecode } from 'jwt-decode';
+
+import { useNavigate } from 'react-router-dom';
+import liff from '@line/liff';
+import { FaLine } from "react-icons/fa";
+import { FaGoogle } from "react-icons/fa";
+
+
+
 export default function Login() {
+
+    const navigate = useNavigate()
+    useEffect(()=>{
+        liff.init({liffId:'2013127574-bhOWanTg'})
+    },[])
+
+    const handleLoginLiff = ()=> {
+        try {
+            liff.login()
+
+        }catch(err){
+            console.log(err)
+        }
+    }
+
+
+    
+    
+
     return (
         <>
          <form  className="space-y-6 mt-4 max-w-md mx-auto border border-gray-300 rounded-2xl p-3 ">
@@ -9,13 +39,16 @@ export default function Login() {
                 <input type="email" name="email" id="email"
                 className="mt-1 block w-full rounded-md border border-gray-300 px-2 p-2"
                 placeholder="Enter Email"/>
+                
 
                 <label htmlFor="password">รหัสผ่าน:</label>
                 <input type="password" name="password" id="password"
                 className="mt-1 block w-full rounded-md border border-gray-300 px-2 p-2 mb-3"
-                placeholder="Enter Password"/>
+                placeholder="Enter Password"/>         
+                <div className="text-end">
 
-                <a href="" className='text-end text-[#6D28D9] '>ลืมรหัสผ่าน?</a>
+                <a href="" className=' text-[#6D28D9] '>ลืมรหัสผ่าน?</a>
+                </div>
 
                 <button type="submit" className="bg-[#6D28D9] hover:bg-[#a185ce] text-white font-bold py-2 px-4 rounded-2xl">
                     เข้าสู่ระบบ
@@ -24,9 +57,38 @@ export default function Login() {
                 <div className="flex-grow border-t border-gray-300"></div>
                 <span className="flex-shrink mx-4 text-gray-500 text-sm">Or sign up with </span>
                 <div className="flex-grow border-t border-gray-300"></div>
+                </div>
+                {/* <span className='flex justify-center'>
+                    <GoogleLogin 
+                    onSuccess={(credentialResponse) => {
+                        console.log(credentialResponse)
+                        navigate("/auth/login")
+                    }} 
+                    
+                    onError={()=> console.log("เข้าสู่ระบบไม่สำเร็จ")}
+                    />
+
+                </span> */}
+                <div className='flex flex-row md:flex-col justify-center gap-2'>
+                    <button type='button' onClick={handleLoginLiff}
+                    className=" hover:bg-[#cec8c8] border border-black-300  text- py-2 px-8 rounded-2xl  md:flex gap-30 "
+                    >
+                    <FaGoogle size={30} className='text-blue-400'/>
+                    <span className='hidden md:flex'><span className='text-blue-400'>G</span><span className='text-red-500'>o</span><span className='text-orange-300'>o</span><span className='text-blue-500'>g</span><span className='text-green-500'>l</span><span className='text-red-500'>e</span></span>
+                    </button>
+                    
+                    
+
+                    <button type='button' onClick={handleLoginLiff}
+                    className="bg-green-400 hover:bg-green-600 text-white py-2 px-8 rounded-2xl md:flex gap-32"
+                    >
+                    <FaLine size={30}/>
+                    <span className='hidden md:flex'>LINE</span>
+                    </button>
 
                 </div>
-                <p>ยังไม่มีบัญชีผู้ใช้? <Link to="/auth/register" className="underline text-blue-600">สมัครสมาชิก</Link></p>
+                
+                <p className='text-center'>ยังไม่มีบัญชีผู้ใช้? <Link to="/auth/register" className="underline text-blue-600">สมัครสมาชิก</Link></p>
                 </div>
             </form>
         </>
